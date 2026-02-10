@@ -1,6 +1,6 @@
 ---
 title: "Visualize Data"
-author: "Your Name"
+author: "Achsah Jojo"
 format: gfm
 execute: 
   echo: true
@@ -24,8 +24,7 @@ Try your code again
 ```{r}
 #| label: setup
 #| include: false
-
-
+library(tidyverse)
 
 ```
 
@@ -48,7 +47,7 @@ Run the code on the slide to make a graph. Pay strict attention to spelling, cap
 
 ```{r}
 #| label: add-label-1
-#add code
+ggplot(data = mpg) + geom_point(mapping = aes(x=displ,y = hwy))
 ```
 
 
@@ -59,7 +58,7 @@ Replace this scatterplot with one that draws boxplots. Use the cheatsheet. Try y
 ```{r}
 #| label: add-label-2
 ggplot(data = mpg) +
-  geom_point(mapping = aes(x = class, y = hwy))
+  geom_boxplot(mapping = aes(x = class, y = hwy))
 ```
 
 
@@ -69,6 +68,9 @@ Make a histogram of the `hwy` variable from `mpg`. Hint: do not supply a y varia
 
 ```{r}
 #| label: add-label-3
+
+ggplot(data = mpg) +
+  geom_histogram(aes(x = hwy))
 ```
 
 ## Your Turn 4
@@ -77,6 +79,9 @@ Use the help page for `geom_histogram` to make the bins 2 units wide.
 
 ```{r}
 #| label: add-label-4
+
+ggplot(data = mpg) +
+  geom_histogram(aes(x = hwy), binwidth = 2)
 ```
 
 
@@ -87,8 +92,14 @@ Add `color`, `size`, `alpha`, and `shape` aesthetics to your graph. Experiment.
 ```{r}
 #| label: add-label-5
 ggplot(data = mpg) +
-  geom_point(mapping = aes(x = displ, 
-                           y = hwy))
+  geom_point(
+    mapping = aes(x = displ, y = hwy),
+    color = "blue",
+    alpha = 0.5,
+    shape = 15,  # square
+    size = 2
+  )
+
 ```
 
 ## Help Me
@@ -114,17 +125,22 @@ Make a bar chart `class` colored by `class`. Use the help page for `geom_bar` to
 
 ```{r}
 #| label: add-label-6
+
+ggplot(data = mpg )+
+  geom_bar(aes(x=class,fill = class))
 ```
 
 ## Quiz
 
 What will this code do?
 
+It saves the the last plot created as example.jpg in our working directory. 
+
 ```{r}
 ggplot(mpg) + 
   geom_point(aes(displ, hwy)) +
   geom_smooth(aes(displ, hwy)) 
-#  ggsave("example.jpg")
+ggsave("example.jpg")
 ```
 
 
